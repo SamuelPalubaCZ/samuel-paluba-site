@@ -1,0 +1,157 @@
+---
+import { getEmDashEntry, getEmDashCollection, decodeSlug } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) return Astro.redirect("/404");
+
+const { entry: post, cacheHint } = await getEmDashEntry("posts", slug);
+
+if (!post) return Astro.redirect("/404");
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const { entries: relatedPosts } = await getEmDashCollection("posts", {
+	orderBy: { published_at: "desc" },
+	limit: 4,
+});
+const otherPosts = relatedPosts.filter((p) => p.id !== post.id).slice(0, 3);
+
+function getImageSrc(img: unknown): string | undefined {
+	if (!img || typeof img !== "object") return undefined;
+	const image = img as Record<string, unknown>;
+	return typeof image.src === "string" ? image.src : undefined;
+}
+---
+
+<Base title={String(post.data.title || "Untitled")} description={String(post.data.excerpt || "")} image={getImageSrc(post.data.featured_image)} type="article">
+	<article class="post">
+		<header class="post-header">
+			<p class="eyebrow">Blog</p>
+			<h1 {...post.edit.title}>{post.data.title}</h1>
+			{post.data.excerpt && <p class="excerpt" {...post.edit.excerpt}>{post.data.excerpt}</p>}
+		</header>
+
+		{
+			post.data.featured_image && (
+				<div class="featured-image" {...post.edit.featured_image}>
+					<Image image={post.data.featured_image as any} />
+				</div>
+			)
+		}
+
+		<div class="post-content" {...post.edit.content}>
+			<PortableText value={post.data.content} />
+		</div>
+	</article>
+
+	{
+		otherPosts.length > 0 && (
+			<section class="more-posts">
+				<h2>More notes</h2>
+				<div class="more-grid">
+					{otherPosts.map((p) => (
+						<a href={`/blog/${p.id}`}>
+							<h3>{p.data.title ?? "Untitled"}</h3>
+							{p.data.excerpt && <p>{p.data.excerpt}</p>}
+						</a>
+					))}
+				</div>
+			</section>
+		)
+	}
+</Base>
+
+<style>
+	.post {
+		max-width: var(--max-width);
+		margin: 0 auto;
+		padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-4xl);
+	}
+
+	.post-header {
+		margin-bottom: var(--spacing-2xl);
+	}
+
+	.eyebrow {
+		margin-bottom: var(--spacing-sm);
+		font-size: var(--font-size-sm);
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--color-muted);
+	}
+
+	.post-header h1 {
+		font-size: var(--font-size-4xl);
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.excerpt {
+		font-size: var(--font-size-lg);
+		color: var(--color-muted);
+	}
+
+	.featured-image {
+		margin-bottom: var(--spacing-3xl);
+	}
+
+	.featured-image img {
+		width: 100%;
+		border-radius: var(--radius);
+	}
+
+	.post-content {
+		font-size: var(--font-size-base);
+		line-height: 1.75;
+	}
+
+	.post-content :global(p) {
+		margin-bottom: 1.5em;
+	}
+
+	.post-content :global(h2) {
+		margin-top: 2.5em;
+		margin-bottom: 0.75em;
+	}
+
+	.more-posts {
+		max-width: var(--wide-width);
+		margin: 0 auto;
+		padding: var(--spacing-4xl) var(--spacing-lg);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.more-posts h2 {
+		margin-bottom: var(--spacing-xl);
+	}
+
+	.more-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--spacing-lg);
+	}
+
+	.more-grid a {
+		padding: var(--spacing-lg);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		text-decoration: none;
+	}
+
+	.more-grid p {
+		margin-top: var(--spacing-sm);
+		color: var(--color-muted);
+	}
+
+	@media (max-width: 768px) {
+		.post-header h1 {
+			font-size: var(--font-size-3xl);
+		}
+
+		.more-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -25,7 +25,7 @@ if (Astro.request.method === "POST") {
 			// For this template, we just show a success message.
 			console.log("Contact form submission:", { name, email, message });
 			formStatus = "success";
-			formMessage = "Thanks for reaching out! We'll get back to you soon.";
+			formMessage = "Thanks for reaching out! Samuel will get back to you soon.";
 		}
 	} catch {
 		formStatus = "error";
@@ -34,13 +34,12 @@ if (Astro.request.method === "POST") {
 }
 ---
 
-<Base title="Contact" description="Get in touch with us about your next project.">
+<Base title="Contact" description="Get in touch with Samuel Paluba.">
 	<div class="contact-page">
 		<header class="contact-header">
-			<h1 class="contact-title">Get in Touch</h1>
+			<h1 class="contact-title">Contact Samuel</h1>
 			<p class="contact-intro">
-				Have a project in mind? We'd love to hear about it. Fill out the form below
-				and we'll get back to you within 24 hours.
+				Have a project, collaboration, question, or idea? Send a note and Samuel can follow up.
 			</p>
 		</header>
 
@@ -91,7 +90,7 @@ if (Astro.request.method === "POST") {
 								name="message"
 								required
 								rows="6"
-								placeholder="Tell us about your project..."
+								placeholder="Tell Samuel about your project, question, or idea..."
 							></textarea>
 						</div>
 
@@ -106,22 +105,23 @@ if (Astro.request.method === "POST") {
 				<div class="info-section">
 					<h3>Email</h3>
 					<p>
-						<a href="mailto:hello@studio.example">hello@studio.example</a>
+						<a href="mailto:samuel@example.com">samuel@example.com</a>
 					</p>
 				</div>
 
 				<div class="info-section">
 					<h3>Location</h3>
-					<p>San Francisco, CA</p>
+					<p>Prague, Czech Republic</p>
 				</div>
 
 				<div class="info-section">
 					<h3>Social</h3>
 					<ul class="social-links">
-						<li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a></li>
-						<li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-						<li><a href="https://dribbble.com" target="_blank" rel="noopener noreferrer">Dribbble</a></li>
-						<li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+						<li><a href="https://github.com/SamuelPalubaCZ" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+						<li><a href="https://www.paluba.me" target="_blank" rel="noopener noreferrer">Website</a></li>
+						<li><a href="https://x.com/PalubaSamuel" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
+						<li><a href="/ai-profile.json">AI Profile</a></li>
+						<li><a href="/rss.xml">RSS</a></li>
 					</ul>
 				</div>
 			</aside>

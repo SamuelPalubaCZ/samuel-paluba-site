@@ -8,7 +8,7 @@ const { entry: page, cacheHint } = await getEmDashEntry("pages", "about");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<Base title="About" description="Learn more about who we are and what we do.">
+<Base title="About" description="Learn more about Samuel Paluba, his projects, writing, and current focus.">
 	<div class="about-page">
 		<header class="about-header">
 			<h1 class="about-title" {...page?.edit?.title}>
@@ -28,22 +28,22 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 		<aside class="about-sidebar">
 			<div class="sidebar-section">
-				<h3>Services</h3>
+				<h3>Focus Areas</h3>
 				<ul>
-					<li>Brand Identity</li>
-					<li>Web Design & Development</li>
-					<li>Print Design</li>
-					<li>Photography & Art Direction</li>
+					<li>Astro & EmDash websites</li>
+					<li>Cloudflare Workers deployments</li>
+					<li>AI-readable publishing systems</li>
+					<li>Blogging, portfolios, and durable notes</li>
 				</ul>
 			</div>
 
 			<div class="sidebar-section">
 				<h3>Contact</h3>
 				<p>
-					<a href="mailto:hello@studio.example">hello@studio.example</a>
+					<a href="mailto:samuel@example.com">samuel@example.com</a>
 				</p>
 				<p>
-					<a href="/contact">Send us a message →</a>
+					<a href="/contact">Send Samuel a message →</a>
 				</p>
 			</div>
 		</aside>

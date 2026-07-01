@@ -4,19 +4,44 @@ import { getEmDashCollection, getSiteSettings } from "emdash";
 export const GET: APIRoute = async ({ site, url }) => {
 	const siteUrl = site?.toString() || url.origin;
 	const settings = await getSiteSettings();
-	const siteTitle = settings?.title || "Studio";
-	const siteDescription = settings?.tagline || "Design & Development";
+	const siteTitle = settings?.title || "Samuel Paluba";
+	const siteDescription = settings?.tagline || "Builder, writer, and creative technologist focused on open software, decentralized technology, projects, notes, and experiments.";
 
-	const { entries: projects } = await getEmDashCollection("projects", {
-		orderBy: { published_at: "desc" },
-		limit: 20,
-	});
+	const [{ entries: posts }, { entries: projects }] = await Promise.all([
+		getEmDashCollection("posts", {
+			orderBy: { published_at: "desc" },
+			limit: 20,
+		}),
+		getEmDashCollection("projects", {
+			orderBy: { published_at: "desc" },
+			limit: 20,
+		}),
+	]);
 
-	const items = projects
+	const postItems = posts
+		.map((post) => {
+			const publishedAt = post.data.publishedAt;
+			if (!(publishedAt instanceof Date)) return null;
+			const pubDate = publishedAt.toUTCString();
+			const postUrl = `${siteUrl}/blog/${post.id}`;
+			const title = escapeXml(String(post.data.title || "Untitled"));
+			const description = escapeXml(String(post.data.excerpt || ""));
+
+			return `    <item>
+      <title>${title}</title>
+      <link>${postUrl}</link>
+      <guid isPermaLink="true">${postUrl}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <description>${description}</description>
+    </item>`;
+		})
+		.filter(Boolean)
+		.join("\n");
+
+	const projectItems = projects
 		.map((project) => {
 			if (!project.data.publishedAt) return null;
 			const pubDate = project.data.publishedAt.toUTCString();
-
 			const projectUrl = `${siteUrl}/work/${project.id}`;
 			const title = escapeXml(project.data.title || "Untitled");
 			const description = escapeXml(project.data.summary || "");
@@ -32,6 +57,7 @@ export const GET: APIRoute = async ({ site, url }) => {
 		.filter(Boolean)
 		.join("\n");
 
+	const items = [postItems, projectItems].filter(Boolean).join("\n");
 	const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>

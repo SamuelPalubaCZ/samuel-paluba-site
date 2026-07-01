@@ -14,9 +14,9 @@ interface Props {
 
 const { title, description, image, type = "website" } = Astro.props;
 const settings = await getSiteSettings();
-const siteTitle = settings?.title || "Studio";
+const siteTitle = settings?.title || "Samuel Paluba";
 const fullTitle = title ? `${title} — ${siteTitle}` : siteTitle;
-const siteDescription = settings?.tagline || "Design & Development";
+const siteDescription = settings?.tagline || "Builder, writer, and creative technologist focused on open software, decentralized technology, projects, notes, and experiments.";
 const siteLogo = (settings?.logo as any)?.url ? settings.logo as
 	{ mediaId: string; alt?: string; url: string } : null;
 
@@ -44,6 +44,14 @@ const pageCtx = createPublicPageContext({
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
 		<Font cssVariable="--font-serif" preload />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@type": "Person",
+			name: siteTitle,
+			url: Astro.url.origin,
+			description: description || siteDescription,
+			mainEntityOfPage: Astro.url.href,
+		})} />
 		<link
 			rel="alternate"
 			type="application/rss+xml"
@@ -125,7 +133,7 @@ const pageCtx = createPublicPageContext({
 						>
 					</div>
 					<p class="footer-powered">
-						Powered by <a href="https://emdashcms.com">EmDash</a>
+						Structured for people, search, and AI assistants
 					</p>
 				</div>
 			</div>
