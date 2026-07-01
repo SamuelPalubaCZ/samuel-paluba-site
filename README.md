@@ -1,65 +1,46 @@
-# EmDash Portfolio Template (Cloudflare)
+# Samuel Paluba Site
 
-A visual portfolio for showcasing creative work, built with [EmDash](https://github.com/emdash-cms/emdash) and deployed on Cloudflare Workers with D1 and R2. Project pages with tag filtering, case study layouts, and an RSS feed for new work.
+Personal blog and portfolio for Samuel Paluba, built with Astro, EmDash, and Cloudflare Workers.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/emdash-cms/templates/tree/main/portfolio-cloudflare)
+## What is included
 
-![Portfolio template work page](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/portfolio/latest/work-light-desktop.jpg)
+- Astro site using server output and the Cloudflare adapter
+- EmDash CMS with editable pages, posts, projects, menus, and settings
+- Blog routes at `/blog` and `/blog/:slug`
+- Portfolio routes at `/work` and `/work/:slug`
+- AI-readable routes at `/llms.txt` and `/ai-profile.json`
+- RSS feed at `/rss.xml`
+- Sitemap at `/sitemap.xml`
+- Cloudflare bindings for D1, R2, Images, assets, sessions, and the EmDash worker loader
 
-## What's Included
-
-- Project grid with hover effects
-- Tag-based filtering on the work page
-- Individual project pages with galleries
-- About and contact pages
-- RSS feed for new projects
-- SEO metadata and JSON-LD
-- Dark/light mode
-
-## Pages
-
-| Page | Route |
-|---|---|
-| Homepage | `/` |
-| Work listing | `/work` |
-| Single project | `/work/:slug` |
-| About | `/about` |
-| Contact | `/contact` |
-| RSS | `/rss.xml` |
-| 404 | fallback |
-
-## Screenshots
-
-| | Desktop | Mobile |
-|---|---|---|
-| Light | ![work light desktop](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/portfolio/latest/work-light-desktop.jpg) | ![work light mobile](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/portfolio/latest/work-light-mobile.jpg) |
-| Dark | ![work dark desktop](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/portfolio/latest/work-dark-desktop.jpg) | ![work dark mobile](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/portfolio/latest/work-dark-mobile.jpg) |
-
-## Infrastructure
-
-- **Runtime:** Cloudflare Workers
-- **Database:** D1
-- **Storage:** R2
-- **Framework:** Astro with `@astrojs/cloudflare`
-
-## Local Development
+## Local development
 
 ```bash
-pnpm install
-pnpm bootstrap
-pnpm dev
+npm install
+npm run dev
 ```
 
-## Deploying
+## Checks
 
 ```bash
-pnpm deploy
+npm run typecheck
+npm run build
+npx wrangler deploy --dry-run
 ```
 
-Or click the deploy button above to set up the project in your Cloudflare account.
+## Deployment
 
-## See Also
+Authenticate Wrangler, then deploy:
 
-- [Node.js variant](../portfolio) -- same template using SQLite and local file storage
-- [All templates](../)
-- [EmDash documentation](https://github.com/emdash-cms/emdash/tree/main/docs)
+```bash
+npx wrangler login
+npm run deploy
+```
+
+The Cloudflare deployment uses `wrangler.jsonc` with:
+
+- Worker: `samuel-paluba-site`
+- D1 binding: `DB`
+- R2 binding: `MEDIA`
+
+After the first deployment, open `/_emdash/admin` to complete EmDash setup and manage content.
