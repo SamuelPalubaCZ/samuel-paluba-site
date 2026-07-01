@@ -26,5 +26,10 @@
     "@cloudflare/workers-types": "^4.20260305.1",
     "wrangler": "^4.99.0"
   },
+  "overrides": {
+    "@astrojs/language-server": {
+      "volar-service-yaml": "0.0.71"
+    }
+  },
   "packageManager": "npm@11.16.0"
 }
